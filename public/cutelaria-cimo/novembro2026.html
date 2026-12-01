@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAV Digital · Relatório Novembro 2026 · Cutelaria Cimo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--pur:#7B2FFF;--pur-light:#c4a4ff;--pur-dark:#4a0dcc;--teal:#00C4A7;--teal-light:#4ddfc8;--green:#5cffa0;--amber:#ffc06e;--bg:#07070f;--border:rgba(123,47,255,0.2);--text:#f5f2ee;--muted:#b0a8c0;--dim:#7a7090;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;min-height:100vh;}
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 5% 0%,rgba(123,47,255,0.22) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 95% 15%,rgba(0,196,167,0.14) 0%,transparent 50%),radial-gradient(ellipse 60% 50% at 50% 105%,rgba(80,20,200,0.18) 0%,transparent 55%),var(--bg);}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(123,47,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(123,47,255,0.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 100%);}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem;}
+nav{position:sticky;top:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,15,0.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(123,47,255,0.15);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-sq{width:34px;height:34px;background:linear-gradient(135deg,var(--pur),var(--pur-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;box-shadow:0 0 18px rgba(123,47,255,0.55);}
+.logo-txt{font-weight:700;font-size:16px;color:#fff;letter-spacing:0.04em;}
+.logo-txt span{color:var(--pur-light);}
+.nav-badge{background:rgba(123,47,255,0.15);border:1px solid rgba(123,47,255,0.35);color:var(--pur-light);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 4rem;position:relative;}
+.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(123,47,255,0.12) 0%,transparent 70%);pointer-events:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,196,167,0.1);border:1px solid rgba(0,196,167,0.3);color:var(--teal-light);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:7px 16px;border-radius:20px;margin-bottom:1.8rem;}
+.eyebrow-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;box-shadow:0 0 10px var(--teal);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.8);}}
+.hero-title{font-size:clamp(34px,5.5vw,64px);font-weight:800;line-height:1.08;margin-bottom:1.2rem;letter-spacing:-0.01em;background:linear-gradient(140deg,#fff 0%,#d4c4ff 45%,var(--teal-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:var(--muted);line-height:1.75;max-width:560px;margin:0 auto 2.5rem;}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--dim);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;animation:float 2.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+section{padding:4rem 0;}
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(123,47,255,0.25) 40%,rgba(0,196,167,0.2) 60%,transparent);}
+.section-eye{font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
+.section-title{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.2;margin-bottom:1.6rem;color:#fff;letter-spacing:-0.01em;}
+.section-title span{background:linear-gradient(90deg,var(--pur-light),var(--teal-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.canal-header{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
+.canal-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.canal-icon.google{background:linear-gradient(135deg,rgba(66,133,244,0.3),rgba(15,157,88,0.2));border:1px solid rgba(66,133,244,0.3);}
+.canal-icon.meta{background:linear-gradient(135deg,rgba(24,119,242,0.3),rgba(123,47,255,0.2));border:1px solid rgba(24,119,242,0.3);}
+.canal-name{font-size:16px;font-weight:700;color:#fff;}
+.canal-sub{font-size:12px;color:var(--dim);}
+.destaque-box{background:linear-gradient(135deg,rgba(123,47,255,0.18),rgba(0,196,167,0.08));border:1px solid rgba(123,47,255,0.35);border-radius:20px;padding:2rem 2.2rem;margin-bottom:1.4rem;box-shadow:0 0 60px rgba(123,47,255,0.1);}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(min-width:600px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:800px){.kpi-grid.cols4{grid-template-columns:repeat(4,1fr);}}
+.kpi{border-radius:16px;padding:1.3rem 1.4rem;border:1px solid rgba(123,47,255,0.2);background:rgba(15,10,35,0.7);backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.kpi:hover{border-color:rgba(123,47,255,0.4);transform:translateY(-3px);}
+.kpi::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,47,255,0.06) 0%,transparent 60%);pointer-events:none;}
+.kpi.pur{border-color:rgba(123,47,255,0.35);background:rgba(40,10,100,0.4);}
+.kpi.teal{border-color:rgba(0,196,167,0.3);background:rgba(0,50,42,0.35);}
+.kpi.green{border-color:rgba(92,255,160,0.25);background:rgba(0,50,20,0.3);}
+.kpi.amber{border-color:rgba(255,192,110,0.25);background:rgba(50,30,0,0.3);}
+.kpi-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;}
+.kpi.pur .kpi-label{color:rgba(196,164,255,0.75);}
+.kpi.teal .kpi-label{color:rgba(77,223,200,0.75);}
+.kpi.green .kpi-label{color:rgba(92,255,160,0.7);}
+.kpi.amber .kpi-label{color:rgba(255,192,110,0.7);}
+.kpi-val{font-size:clamp(18px,2.5vw,26px);font-weight:800;line-height:1;color:var(--text);letter-spacing:-0.01em;}
+.kpi.pur .kpi-val{color:#d8c4ff;}
+.kpi.teal .kpi-val{color:var(--teal-light);}
+.kpi.green .kpi-val{color:var(--green);}
+.kpi.amber .kpi-val{color:var(--amber);}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:5px;}
+.kpi-badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:7px;background:rgba(0,196,167,0.15);color:var(--teal-light);border:1px solid rgba(0,196,167,0.3);}
+.growth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem;}
+@media(max-width:700px){.growth-grid{grid-template-columns:repeat(2,1fr);}}
+.g-item{background:linear-gradient(135deg,rgba(123,47,255,0.16),rgba(0,196,167,0.08));border:1px solid rgba(123,47,255,0.28);border-radius:14px;padding:1.3rem 1rem;text-align:center;}
+.g-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--pur-light);opacity:0.8;margin-bottom:8px;}
+.g-val{font-size:clamp(22px,3.2vw,36px);font-weight:800;line-height:1;}
+.g-val.pos{background:linear-gradient(135deg,#5cffa0,#00C4A7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.g-sub{font-size:11px;color:var(--muted);margin-top:5px;}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(123,47,255,0.12);}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px;}
+th{text-align:left;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid rgba(123,47,255,0.15);background:rgba(15,10,35,0.9);white-space:nowrap;}
+td{padding:10px 12px;border-bottom:1px solid rgba(123,47,255,0.07);color:var(--muted);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr.total-row td{border-top:1px solid rgba(123,47,255,0.2);color:#fff;font-weight:600;background:rgba(123,47,255,0.08);}
+tr.hi td{background:rgba(0,196,167,0.04);}
+tr:hover td{background:rgba(123,47,255,0.04);}
+td.b{color:var(--text);font-weight:500;}
+td.pu{color:var(--pur-light);font-weight:600;}
+td.gn{color:var(--green);font-weight:600;}
+td.tl{color:var(--teal-light);font-weight:600;}
+td.am{color:var(--amber);font-weight:600;}
+.pill{display:inline-block;font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;white-space:nowrap;}
+.pill-p{background:rgba(123,47,255,0.15);color:var(--pur-light);border:1px solid rgba(123,47,255,0.3);}
+.pill-g{background:rgba(0,196,167,0.1);color:var(--teal-light);border:1px solid rgba(0,196,167,0.25);}
+.pill-a{background:rgba(255,192,110,0.1);color:var(--amber);border:1px solid rgba(255,192,110,0.25);}
+.pill-s{background:rgba(92,255,160,0.1);color:var(--green);border:1px solid rgba(92,255,160,0.2);}
+.criativo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:560px){.criativo-grid{grid-template-columns:1fr;}}
+.criativo-card{background:rgba(15,10,35,0.7);border:1px solid rgba(123,47,255,0.15);border-radius:14px;padding:1.2rem 1.4rem;transition:border-color .3s,transform .3s;}
+.criativo-card:hover{border-color:rgba(123,47,255,0.35);transform:translateY(-2px);}
+.criativo-card.destaque{border-color:rgba(0,196,167,0.3);background:rgba(0,196,167,0.04);}
+.criativo-card.star{border-color:rgba(255,192,110,0.3);background:rgba(255,192,110,0.04);}
+.cc-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.cc-nome{font-size:13px;font-weight:700;color:var(--text);}
+.cc-roas{font-size:15px;font-weight:800;}
+.criativo-card.destaque .cc-roas{color:var(--teal-light);}
+.criativo-card.star .cc-roas{color:var(--amber);}
+.criativo-card .cc-roas{color:var(--pur-light);}
+.cc-stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:8px;}
+.cc-stat{font-size:11px;color:var(--dim);}
+.cc-stat strong{color:var(--muted);}
+.cc-insight{font-size:12px;color:var(--dim);line-height:1.6;font-style:italic;border-left:2px solid rgba(123,47,255,0.25);padding-left:8px;margin-top:6px;}
+.criativo-card.destaque .cc-insight{border-color:rgba(0,196,167,0.3);}
+.criativo-card.star .cc-insight{border-color:rgba(255,192,110,0.3);}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.insight-grid{grid-template-columns:1fr;}}
+.insight-card{border-radius:14px;padding:1.3rem 1.4rem;backdrop-filter:blur(6px);transition:transform .3s;}
+.insight-card:hover{transform:translateY(-3px);}
+.insight-card.ok{background:rgba(0,196,167,0.07);border:1px solid rgba(0,196,167,0.25);}
+.insight-card.warn{background:rgba(255,192,110,0.05);border:1px solid rgba(255,192,110,0.2);}
+.insight-card.info{background:rgba(123,47,255,0.06);border:1px solid rgba(123,47,255,0.2);}
+.insight-tag{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:7px;}
+.insight-card.ok .insight-tag{color:var(--teal-light);}
+.insight-card.warn .insight-tag{color:var(--amber);}
+.insight-card.info .insight-tag{color:var(--pur-light);}
+.insight-card p{font-size:13px;color:var(--muted);line-height:1.65;}
+.steps-list{display:flex;flex-direction:column;gap:12px;}
+.step-item{background:rgba(15,10,35,0.7);border:1px solid rgba(123,47,255,0.2);border-radius:14px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:14px;backdrop-filter:blur(8px);transition:border-color .3s;}
+.step-item:hover{border-color:rgba(123,47,255,0.4);}
+.step-item.highlight{border-color:rgba(0,196,167,0.3);background:rgba(0,196,167,0.04);}
+.step-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.65;}
+.step-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:6px;background:rgba(0,196,167,0.15);color:var(--teal-light);border:1px solid rgba(0,196,167,0.25);}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}.reveal-delay-2{transition-delay:.2s;}.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}.reveal-delay-5{transition-delay:.5s;}.reveal-delay-6{transition-delay:.6s;}
+.hero-title,.hero-sub,.eyebrow,.scroll-hint{opacity:0;transform:translateY(24px);animation:fadeUp .9s cubic-bezier(.22,1,.36,1) forwards;}
+.eyebrow{animation-delay:.1s;}.hero-title{animation-delay:.25s;}.hero-sub{animation-delay:.42s;}.scroll-hint{animation-delay:.6s;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+footer{background:rgba(5,4,15,0.95);backdrop-filter:blur(12px);padding:1.6rem 2rem;border-top:1px solid rgba(123,47,255,0.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.footer-logo{font-size:15px;font-weight:700;color:rgba(255,255,255,0.2);}
+.footer-logo span{color:rgba(123,47,255,0.5);}
+.footer-note{font-size:11px;color:rgba(255,255,255,0.15);}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin:1.4rem 0 .6rem;}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.bars .v{font-size:11px;font-weight:700;color:var(--teal-light);margin-bottom:5px;white-space:nowrap;}
+.bars .b{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,rgba(123,47,255,0.75),rgba(0,196,167,0.45));min-height:4px;}
+.bars .col.top .b{background:linear-gradient(180deg,#5cffa0,#00C4A7);}
+.bars-axis{display:flex;gap:10px;}
+.bars-axis span{flex:1;text-align:center;font-size:10px;color:var(--dim);}
+.note{font-size:11px;color:var(--dim);line-height:1.6;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<nav>
+<a class="logo" href="/"><div class="logo-sq">YAV</div><span class="logo-txt">YAV <span>Digital</span></span></a>
+<span class="nav-badge">Relatório · Novembro 2026</span>
+</nav>
+<section class="hero">
+<div class="eyebrow"><span class="eyebrow-dot"></span>Mês completo · Novembro 2026</div>
+<h1 class="hero-title">Novembro de Blue Week.<br>R$435 mil em receita<br>com dois canais.</h1>
+<p class="hero-sub">ROAS combinado de 10,78x, 1.545 compras e receita 148% acima de agosto, último mês completo publicado no portal.</p>
+<div class="scroll-hint">
+<svg width="18" height="28" viewBox="0 0 18 28" fill="none"><rect x="1" y="1" width="16" height="26" rx="8" stroke="white" stroke-width="1.5"></rect><circle cx="9" cy="8" r="2.5" fill="white"><animate attributeName="cy" values="8;18;8" dur="2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"></animate></circle></svg>
+<span>role para ver</span>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<p class="section-eye reveal">Visão consolidada · novembro 2026</p>
+<h2 class="section-title reveal reveal-delay-1">Google Ads + Meta Ads —<br><span>resultado combinado</span></h2>
+<div class="growth-grid reveal reveal-delay-2">
+<div class="g-item">
+<p class="g-label">Receita total</p>
+<p class="g-val pos">R$434.703</p>
+<p class="g-sub">Google + Meta</p>
+</div><div class="g-item">
+<p class="g-label">Investimento total</p>
+<p class="g-val" style="color:var(--amber);font-size:clamp(20px,2.8vw,32px);">R$40.332</p>
+<p class="g-sub">ambos os canais</p>
+</div><div class="g-item">
+<p class="g-label">Compras totais</p>
+<p class="g-val pos">1.545</p>
+<p class="g-sub">699 Google · 846 Meta</p>
+</div><div class="g-item">
+<p class="g-label">ROAS combinado</p>
+<p class="g-val pos">10,78x</p>
+<p class="g-sub">média ponderada</p>
+</div>
+</div>
+<div class="table-wrap reveal reveal-delay-3">
+<table>
+<thead><tr><th>Canal</th><th>Investimento</th><th>Conversões</th><th>Receita</th><th>ROAS</th><th>CPA</th></tr></thead>
+<tbody>
+<tr><td class="b">🔵 Google Ads</td><td>R$14.880,12</td><td class="pu">698,59</td><td class="tl">R$189.562,50</td><td class="gn">12,74x</td><td>R$21,30</td></tr>
+<tr><td class="b">🟣 Meta Ads</td><td>R$25.452,02</td><td class="pu">846</td><td class="tl">R$245.140,79</td><td class="gn">9,63x</td><td>R$30,09</td></tr>
+<tr class="total-row"><td>Total novembro</td><td>R$40.332,14</td><td class="pu">1.544,59</td><td class="tl">R$434.703,29</td><td class="gn">10,78x</td><td>R$26,11</td></tr>
+</tbody>
+</table>
+</div><p class="note reveal">Cada plataforma atribui as vendas pelas próprias regras (Google: conversões da conta · Meta: compras no site pelo pixel). Uma mesma venda pode aparecer nos dois canais.</p>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<p class="section-eye reveal">Evolução no mês</p>
+<h2 class="section-title reveal reveal-delay-1">Semana a semana —<br><span>receita combinada</span></h2>
+<div class="reveal reveal-delay-2"><div class="bars"><div class="col"><div class="v">R$103,9 mil</div><div class="b" style="height:107px"></div></div><div class="col"><div class="v">R$113,1 mil</div><div class="b" style="height:117px"></div></div><div class="col"><div class="v">R$91,7 mil</div><div class="b" style="height:95px"></div></div><div class="col top"><div class="v">R$126,0 mil</div><div class="b" style="height:130px"></div></div></div><div class="bars-axis"><span>01 a 07/11</span><span>08 a 14/11</span><span>15 a 21/11</span><span>22 a 30/11</span></div></div>
+<div class="table-wrap reveal reveal-delay-3">
+<table>
+<thead><tr><th>Semana</th><th>Investimento</th><th>Compras</th><th>Receita</th><th>ROAS total</th><th>ROAS Google</th><th>ROAS Meta</th></tr></thead>
+<tbody>
+<tr><td class="b">01 a 07/11</td><td>R$8.386,91</td><td class="pu">369</td><td class="tl">R$103.851,78</td><td class="gn">12,38x</td><td>16,46x</td><td>10,42x</td></tr>
+<tr><td class="b">08 a 14/11</td><td>R$9.849,99</td><td class="pu">441</td><td class="tl">R$113.115,57</td><td class="gn">11,48x</td><td>14,70x</td><td>9,67x</td></tr>
+<tr><td class="b">15 a 21/11</td><td>R$9.569,83</td><td class="pu">322</td><td class="tl">R$91.698,80</td><td class="gn">9,58x</td><td>13,64x</td><td>7,22x</td></tr>
+<tr class="hi"><td class="b">22 a 30/11 · Black Friday</td><td>R$12.525,41</td><td class="pu">413</td><td class="tl">R$126.037,14</td><td class="gn">10,06x</td><td>8,75x</td><td>10,96x</td></tr>
+</tbody>
+</table>
+</div><p class="note reveal">A última semana tem 9 dias (22 a 30/11) e concentra a Black Friday.</p>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<div class="canal-header reveal">
+<div class="canal-icon google">🔵</div>
+<div><p class="canal-name">Google Ads</p><p class="canal-sub">Search + Performance Max · novembro 2026</p></div>
+</div>
+<p class="section-eye reveal">Performance Google Ads</p>
+<h2 class="section-title reveal reveal-delay-1">ROAS de 12,74x —<br><span>R$190 mil em receita</span></h2>
+<div class="kpi-grid cols4 reveal reveal-delay-2" style="margin-bottom:1.2rem;">
+<div class="kpi pur">
+<p class="kpi-label">Receita total</p>
+<p class="kpi-val">R$189.562</p>
+<p class="kpi-sub">Google Ads</p>
+</div><div class="kpi teal">
+<p class="kpi-label">Conversões</p>
+<p class="kpi-val">698,59</p>
+<p class="kpi-sub">compras atribuídas</p>
+</div><div class="kpi green">
+<p class="kpi-label">ROAS</p>
+<p class="kpi-val">12,74x</p>
+<p class="kpi-sub">retorno sobre investimento</p>
+</div><div class="kpi ">
+<p class="kpi-label">Custo total</p>
+<p class="kpi-val">R$14.880</p>
+<p class="kpi-sub">CPA médio R$21,30</p>
+</div>
+</div>
+<div class="table-wrap reveal reveal-delay-3">
+<table>
+<thead><tr><th>Campanha</th><th>Tipo</th><th>Cliques</th><th>CTR</th><th>Custo</th><th>Conv.</th><th>Receita</th><th>ROAS</th><th>CPA</th></tr></thead>
+<tbody>
+<tr class="hi"><td><span class="pill pill-p">Marca Institucional</span></td><td><span style="color:var(--dim);">Search</span></td><td class="b">6.220</td><td class="b">35,7%</td><td>R$3.952,34</td><td class="pu">386,02</td><td class="tl">R$113.267,43</td><td class="gn">28,66x</td><td>R$10,24</td></tr>
+<tr><td><span class="pill pill-a">PMAX Black Friday</span></td><td><span style="color:var(--dim);">Perf. Max</span></td><td class="b">13.957</td><td class="b">1,9%</td><td>R$4.803,05</td><td class="pu">148,81</td><td class="tl">R$35.141,35</td><td class="gn">7,32x</td><td>R$32,28</td></tr>
+<tr><td><span class="pill pill-g">PMAX Geral BR</span></td><td><span style="color:var(--dim);">Perf. Max</span></td><td class="b">10.119</td><td class="b">3,2%</td><td>R$2.284,05</td><td class="pu">79,80</td><td class="tl">R$20.559,97</td><td class="gn">9,00x</td><td>R$28,62</td></tr>
+<tr><td><span class="pill pill-s">Search Produtos</span></td><td><span style="color:var(--dim);">Search</span></td><td class="b">2.246</td><td class="b">6,8%</td><td>R$1.976,42</td><td class="pu">56,05</td><td class="tl">R$14.647,98</td><td class="gn">7,41x</td><td>R$35,26</td></tr>
+<tr><td><span class="pill pill-a">Search Black Friday</span></td><td><span style="color:var(--dim);">Search</span></td><td class="b">1.575</td><td class="b">3,8%</td><td>R$1.864,26</td><td class="pu">27,91</td><td class="tl">R$5.945,77</td><td class="tl">3,19x</td><td>R$66,80</td></tr>
+<tr class="total-row"><td>Total Google</td><td></td><td>34.117</td><td>3,0%</td><td>R$14.880,12</td><td class="pu">698,59</td><td class="tl">R$189.562,50</td><td class="gn">12,74x</td><td>R$21,30</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<div class="canal-header reveal">
+<div class="canal-icon meta">🟣</div>
+<div><p class="canal-name">Meta Ads</p><p class="canal-sub">Facebook · Instagram · novembro 2026</p></div>
+</div>
+<p class="section-eye reveal">Performance Meta Ads</p>
+<h2 class="section-title reveal reveal-delay-1">846 compras.<br><span>R$245 mil em receita.</span></h2>
+<div class="kpi-grid cols4 reveal reveal-delay-2" style="margin-bottom:1.2rem;">
+<div class="kpi pur">
+<p class="kpi-label">Receita total</p>
+<p class="kpi-val">R$245.141</p>
+<p class="kpi-sub">+133% vs. outubro</p>
+</div><div class="kpi teal">
+<p class="kpi-label">Compras</p>
+<p class="kpi-val">846</p>
+<p class="kpi-sub">2,9x o volume de outubro</p>
+</div><div class="kpi green">
+<p class="kpi-label">ROAS médio</p>
+<p class="kpi-val">9,63x</p>
+<p class="kpi-sub">outubro: 6,44x</p>
+</div><div class="kpi amber">
+<p class="kpi-label">Impressões</p>
+<p class="kpi-val">1,17M</p>
+<p class="kpi-sub">alcance 143.452 · freq. 8,1</p>
+</div>
+</div>
+<div class="table-wrap reveal reveal-delay-3" style="margin-bottom:1.4rem;">
+<table>
+<thead><tr><th>Campanha</th><th>Orçamento/dia</th><th>Compras</th><th>CPA</th><th>Gasto</th><th>ROAS</th><th>Receita</th></tr></thead>
+<tbody>
+<tr><td class="b">Interesse Semelhante BR</td><td>R$300</td><td class="pu">267</td><td>R$34,19</td><td>R$9.128,23</td><td class="gn">9,97x</td><td class="tl">R$91.007,00</td></tr>
+<tr><td class="b">Black Friday · Blue Week ⭐</td><td>R$300</td><td class="pu">325</td><td>R$30,34</td><td>R$9.861,71</td><td class="gn">8,71x</td><td class="tl">R$85.883,87</td></tr>
+<tr class="hi"><td class="b">Interesse RMKT BR</td><td>R$200</td><td class="pu">244</td><td>R$24,81</td><td>R$6.053,03</td><td class="gn">10,98x</td><td class="tl">R$66.490,91</td></tr>
+<tr><td class="b">Sertaneja BR</td><td>R$120</td><td class="pu">10</td><td>R$40,91</td><td>R$409,05</td><td class="tl">4,30x</td><td class="tl">R$1.759,01</td></tr>
+<tr class="total-row"><td>Total Meta</td><td>R$500 ativas</td><td class="pu">846</td><td>R$30,09</td><td>R$25.452,02</td><td class="gn">9,63x</td><td class="tl">R$245.140,79</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<p class="section-eye reveal">Análise de criativos · Meta Ads</p>
+<h2 class="section-title reveal reveal-delay-1">Os criativos que<br><span>mais venderam em novembro</span></h2>
+<div class="criativo-grid reveal reveal-delay-2">
+<div class="criativo-card destaque">
+<div class="cc-header">
+<p class="cc-nome">[Estático] Fio de alta retenção</p>
+<p class="cc-roas">10,62x 🏆</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>213</strong></p><p class="cc-stat">Gasto: <strong>R$5.316</strong></p><p class="cc-stat">Receita: <strong>R$56.475</strong></p></div>
+<p class="cc-insight">O criativo que mais vendeu no mês: 213 compras e R$56 mil em receita só no remarketing. O conceito técnico segue muito forte com quem já conhece a marca.</p>
+</div>
+<div class="criativo-card destaque">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] Trail blade</p>
+<p class="cc-roas">16,83x 🔥</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>68</strong></p><p class="cc-stat">Gasto: <strong>R$1.529</strong></p><p class="cc-stat">Receita: <strong>R$25.741</strong></p></div>
+<p class="cc-insight">Melhor ROAS entre os criativos de volume: 68 compras a 16,83x em público frio/semelhante. Vídeo de produto com alto ticket médio (R$379 por compra). Prioridade de escala.</p>
+</div>
+<div class="criativo-card star">
+<div class="cc-header">
+<p class="cc-nome">[Estático] Menos é mais</p>
+<p class="cc-roas">11,72x ⭐</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>41</strong></p><p class="cc-stat">Gasto: <strong>R$1.102</strong></p><p class="cc-stat">Receita: <strong>R$12.920</strong></p></div>
+<p class="cc-insight">41 compras a 11,72x com apenas R$1.102 de gasto. Estático conceitual que funciona muito bem em público semelhante — merece mais orçamento.</p>
+</div>
+<div class="criativo-card star">
+<div class="cc-header">
+<p class="cc-nome">[IMG] Black Friday | Story 6 - Oportunidade de novembro</p>
+<p class="cc-roas">11,52x ⭐</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>59</strong></p><p class="cc-stat">Gasto: <strong>R$1.514</strong></p><p class="cc-stat">Receita: <strong>R$17.441</strong></p></div>
+<p class="cc-insight">O melhor criativo de Black Friday em eficiência: 59 compras a 11,52x. Formato story com copy de oportunidade do mês.</p>
+</div>
+<div class="criativo-card ">
+<div class="cc-header">
+<p class="cc-nome">[IMG] Black Friday | Feed - Blue Week a espera acabou</p>
+<p class="cc-roas">8,24x</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>109</strong></p><p class="cc-stat">Gasto: <strong>R$3.424</strong></p><p class="cc-stat">Receita: <strong>R$28.228</strong></p></div>
+<p class="cc-insight">Peça principal da Blue Week: maior volume da campanha de Black Friday, com 109 compras e R$28 mil em receita a 8,24x.</p>
+</div>
+<div class="criativo-card ">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] Jaguar 18"</p>
+<p class="cc-roas">7,11x</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>50</strong></p><p class="cc-stat">Gasto: <strong>R$2.777</strong></p><p class="cc-stat">Receita: <strong>R$19.753</strong></p></div>
+<p class="cc-insight">50 compras e ticket médio alto (R$395). ROAS de 7,11x sólido, mas o anúncio está com status 'com problemas' — revisar para não perder entrega.</p>
+</div>
+<div class="criativo-card ">
+<div class="cc-header">
+<p class="cc-nome">[Estático] Mais funções</p>
+<p class="cc-roas">6,58x</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>83</strong></p><p class="cc-stat">Gasto: <strong>R$3.019</strong></p><p class="cc-stat">Receita: <strong>R$19.852</strong></p></div>
+<p class="cc-insight">83 compras a 6,58x — entre os maiores volumes da conta. Bom criativo de escala, abaixo da média de ROAS do mês (9,63x).</p>
+</div>
+<div class="criativo-card ">
+<div class="cc-header">
+<p class="cc-nome">[VID] Black Friday | Junior</p>
+<p class="cc-roas">6,91x</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>90</strong></p><p class="cc-stat">Gasto: <strong>R$2.791</strong></p><p class="cc-stat">Receita: <strong>R$19.293</strong></p></div>
+<p class="cc-insight">90 compras a 6,91x. Vídeo com bom volume na Blue Week; também aparece 'com problemas' na conta.</p>
+</div>
+</div>
+<div style="margin-top:1.4rem;" class="reveal reveal-delay-4">
+<p class="section-eye" style="margin-bottom:1rem;">Criativos novos (29/11) — começo excepcional</p>
+<div class="criativo-grid">
+<div class="criativo-card destaque">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] Apresentação facas - 29/11 <span style='color:var(--dim);font-weight:500'>· Semelhante</span></p>
+<p class="cc-roas">28,89x 🚀</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>9</strong></p><p class="cc-stat">Gasto: <strong>R$130,90</strong></p><p class="cc-stat">Receita: <strong>R$3.781</strong></p></div>
+<p class="cc-insight">Subiu em 29/11 e já fez 9 compras a 28,89x com R$131. No remarketing, mais 6 compras a 21,50x. O melhor começo de criativo do mês.</p>
+</div>
+<div class="criativo-card destaque">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] Reels Faca Cimo - 29/11 <span style='color:var(--dim);font-weight:500'>· RMKT</span></p>
+<p class="cc-roas">20,66x 🔥</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>14</strong></p><p class="cc-stat">Gasto: <strong>R$282,05</strong></p><p class="cc-stat">Receita: <strong>R$5.826</strong></p></div>
+<p class="cc-insight">14 compras a 20,66x no remarketing em dois dias. No público semelhante, outras 15 compras a 13,56x.</p>
+</div>
+<div class="criativo-card star">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] Reels Faca Cimo - 29/11 <span style='color:var(--dim);font-weight:500'>· Semelhante</span></p>
+<p class="cc-roas">13,56x ⭐</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>15</strong></p><p class="cc-stat">Gasto: <strong>R$509,67</strong></p><p class="cc-stat">Receita: <strong>R$6.912</strong></p></div>
+<p class="cc-insight">Mesmo vídeo no público semelhante: R$6.912 de receita com R$510 de gasto. Escalar com cuidado nos próximos dias.</p>
+</div>
+<div class="criativo-card star">
+<div class="cc-header">
+<p class="cc-nome">[Vídeo] IMG_1318 - 29/11 <span style='color:var(--dim);font-weight:500'>· Semelhante</span></p>
+<p class="cc-roas">39,34x</p>
+</div>
+<div class="cc-stats"><p class="cc-stat">Compras: <strong>1</strong></p><p class="cc-stat">Gasto: <strong>R$52,05</strong></p><p class="cc-stat">Receita: <strong>R$2.047</strong></p></div>
+<p class="cc-insight">1 compra de R$2.047 com R$52 de gasto (39,34x), mas o anúncio foi reprovado. Vale entender o motivo e reenviar com ajuste.</p>
+</div>
+</div>
+</div>
+<div style="background:rgba(255,107,107,0.04);border:1px solid rgba(255,107,107,0.15);border-radius:12px;padding:1.2rem 1.4rem;margin-top:1.2rem;" class="reveal reveal-delay-6">
+<p style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#ff8f8f;margin-bottom:10px;">⚠ Pausar, revisar ou corrigir</p>
+<div style="display:flex;flex-direction:column;gap:8px;"><p style="font-size:13px;color:var(--muted);line-height:1.6;"><strong style="color:var(--text);">[Estático] Mais funções · RMKT</strong> — 3,15x com R$155 gastos, bem abaixo da mesma peça no público semelhante (6,58x). Pausar nessa campanha.</p><p style="font-size:13px;color:var(--muted);line-height:1.6;"><strong style="color:var(--text);">Sertaneja BR</strong> — campanha pausada com 4,30x e R$409 gastos — o menor ROAS do mês. Os criativos 'Braba' (3,40x) não devem voltar.</p><p style="font-size:13px;color:var(--muted);line-height:1.6;"><strong style="color:var(--text);">Anúncios 'com problemas' e reprovados</strong> — Jaguar 18", Menos é mais, Black Friday | Junior e IMG_1318 aparecem com problemas ou reprovados. Revisar textos e imagens para não perder entrega dos melhores criativos.</p><p style="font-size:13px;color:var(--muted);line-height:1.6;"><strong style="color:var(--text);">Frequência de 8,1 no Meta</strong> — o mesmo público viu os anúncios mais de 8 vezes no mês. É o sinal para renovar criativos em dezembro.</p></div>
+</div>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<p class="section-eye reveal">Análise estratégica</p>
+<h2 class="section-title reveal reveal-delay-1">Destaques e <span>oportunidades</span></h2>
+<div class="insight-grid">
+<div class="insight-card ok reveal reveal-delay-1">
+<p class="insight-tag">Grande destaque</p>
+<p>Marca Institucional no Google com <strong style="color:var(--teal-light)">ROAS 28,66x</strong>, CTR de 35,75% e R$113 mil em receita — sozinha, 60% da receita do Google em novembro</p>
+</div><div class="insight-card ok reveal reveal-delay-2">
+<p class="insight-tag">Meta em outro patamar</p>
+<p><strong style="color:var(--teal-light)">846 compras</strong> contra 295 em outubro, com ROAS subindo de 6,44x para 9,63x. Investimento 56% maior e receita 133% maior</p>
+</div><div class="insight-card ok reveal reveal-delay-3">
+<p class="insight-tag">Criativo revelação</p>
+<p>"Trail blade" (16,83x) e os vídeos novos de 29/11 — "Apresentação facas" (28,89x) e "Reels Faca Cimo" (até 20,66x) — mostram que <strong style="color:var(--teal-light)">vídeo de produto</strong> é o caminho para escalar</p>
+</div><div class="insight-card warn reveal reveal-delay-4">
+<p class="insight-tag">Ponto de atenção</p>
+<p>Search Black Friday no Google fechou com ROAS 3,19x e alerta de poucas palavras-chave relevantes. PMAX Geral e Search Produtos estão limitadas pela política em parte dos anúncios</p>
+</div>
+</div>
+</div>
+</section>
+<div class="sep"></div>
+<section>
+<div class="wrap">
+<p class="section-eye reveal">Agenda estratégica</p>
+<h2 class="section-title reveal reveal-delay-1">Próximos <span>passos</span></h2>
+<div class="steps-list">
+<div class="step-item highlight reveal reveal-delay-1">
+<span class="step-icon">🎄</span>
+<div>
+<p class="step-title">Levar o aprendizado da Blue Week para o Natal</p>
+<p class="step-desc">Montar a campanha de Natal com a mesma estrutura da Black Friday e os criativos que mais converteram: Story 6 'Oportunidade' e Feed 'Blue Week'. Começar no início de dezembro, com copy de presente.</p>
+<span class="step-badge">🟢 Alta prioridade</span>
+</div>
+</div><div class="step-item highlight reveal reveal-delay-2">
+<span class="step-icon">🚀</span>
+<div>
+<p class="step-title">Escalar os vídeos novos e o Trail blade</p>
+<p class="step-desc">Aumentar gradualmente o orçamento dos vídeos 'Apresentação facas' e 'Reels Faca Cimo' (ROAS acima de 13x) e dar mais espaço ao 'Trail blade' no público semelhante.</p>
+<span class="step-badge">🟢 Alta prioridade</span>
+</div>
+</div><div class="step-item reveal reveal-delay-3">
+<span class="step-icon">🔍</span>
+<div>
+<p class="step-title">Reforçar Marca Institucional e revisar o Search de produtos</p>
+<p class="step-desc">A Marca segue com ROAS acima de 28x: manter o orçamento garantido. Revisar os anúncios de Search Produtos e PMAX limitados pela política para recuperar entrega.</p>
+<span class="step-badge">🟡 Média prioridade</span>
+</div>
+</div><div class="step-item reveal reveal-delay-4">
+<span class="step-icon">🛠</span>
+<div>
+<p class="step-title">Corrigir anúncios com problemas e renovar criativos</p>
+<p class="step-desc">Revisar Jaguar 18", Menos é mais e IMG_1318 (reprovado) e preparar novos criativos para baixar a frequência de 8,1 no Meta.</p>
+<span class="step-badge" style="background:rgba(255,192,110,0.12);color:var(--amber);border-color:rgba(255,192,110,0.25);">🟡 Esta semana</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="sep"></div>
+<footer>
+<span class="footer-logo">YAV <span>Digital</span></span>
+<span class="footer-note">Google Ads + Meta Ads · Novembro 2026 · Mês completo</span>
+</footer>
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body></html>
